@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta charset="UTF-8" />
+    <title>Cyber Funk Studio - Neujahrskarte</title>
+
+    <!-- Die beiden grossen Bibliotheken schon hier anfordern. preload lädt nur und
+         führt nicht aus, blockiert also nichts - die Script-Tags weiter unten finden
+         sie dann im Cache vor. -->
+    <link rel="preload" as="script" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/8thwall/8frame@409dd7623e0f69b86d5a983735be7104900dfdb0/dist/aframe-v1.5.0.min.js" />
+    <link rel="preload" as="script" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@8thwall/engine-binary@1/dist/xr.js" />
+    <script type="module" crossorigin src="/assets/index-DTdE6arp.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-GSK1RX2v.css">
+  </head>
+  <body>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+      <img class="loading-logo" src="/assets/cfs-logo-D0MuVqTH.webp" alt="Cyber Funk Studio" />
+      <div class="loading-progress is-indeterminate">
+        <div class="loading-progress-bar"></div>
+      </div>
+      <p id="loading-text">Loading experience</p>
+    </div>
+
+    <!-- Reihenfolge im DOM = Reihenfolge auf dem Schirm (Flex-Spalte, oben nach unten) -->
+    <div id="ui-container">
+      <!-- Website Button -->
+      <button class="ui-button" id="website-button" aria-label="cyberfunkstudio.ch besuchen">
+        <img src="data:image/svg+xml,%3c?xml%20version='1.0'%20encoding='utf-8'?%3e%3c!--%20Globus%20als%20Website-Icon.%20Strichstärke%20und%20Bildausschnitt%20(3-21%20in%20der%20viewBox)%20bewusst%20wie%20beim%20Mail-Icon,%20damit%20beide%20Buttons%20optisch%20gleich%20gross%20wirken.%20--%3e%3csvg%20width='800px'%20height='800px'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M12%203C16.9706%203%2021%207.02944%2021%2012C21%2016.9706%2016.9706%2021%2012%2021C7.02944%2021%203%2016.9706%203%2012C3%207.02944%207.02944%203%2012%203Z'%20stroke='%23FFFFFF'%20stroke-width='1.9'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3cpath%20d='M12%203C14.0711%205.4%2015.1066%208.4%2015.1066%2012C15.1066%2015.6%2014.0711%2018.6%2012%2021C9.92893%2018.6%208.89340%2015.6%208.89340%2012C8.89340%208.4%209.92893%205.4%2012%203Z'%20stroke='%23FFFFFF'%20stroke-width='1.9'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3cpath%20d='M3.6%208.7H20.4M3.6%2015.3H20.4'%20stroke='%23FFFFFF'%20stroke-width='1.9'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e" alt="" />
+      </button>
+
+      <!-- WhatsApp Button -->
+      <button class="ui-button" id="whatsapp-button" aria-label="Cyber Funk Studio auf WhatsApp schreiben">
+        <img src="data:image/svg+xml,%3c?xml%20version='1.0'%20encoding='utf-8'?%3e%3c!--%20WhatsApp-Wortmarke%20(offizielles%20Glyph).%20Anders%20als%20die%20übrigen%20Icons%20ist%20das%20eine%20gefüllte%20Form,%20die%20die%20viewBox%20voll%20ausnutzt%20-%20deshalb%20wird%20der%20Button%20in%20styles.css%20kleiner%20gerendert,%20sonst%20wirkt%20er%20neben%20Globus%20und%20Briefumschlag%20zu%20gross.%20--%3e%3csvg%20width='800px'%20height='800px'%20viewBox='0%200%2024%2024'%20fill='%23FFFFFF'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M17.472%2014.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94%201.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198%200-.52.074-.792.372-.272.297-1.04%201.016-1.04%202.479%200%201.462%201.065%202.875%201.213%203.074.149.198%202.096%203.2%205.077%204.487.709.306%201.262.489%201.694.625.712.227%201.36.195%201.872.118.571-.085%201.758-.719%202.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421%207.403h-.004a9.87%209.87%200%2001-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86%209.86%200%2001-1.51-5.26c.001-5.45%204.436-9.884%209.888-9.884%202.64%200%205.122%201.03%206.988%202.898a9.825%209.825%200%20012.893%206.994c-.003%205.45-4.437%209.885-9.885%209.885m8.413-18.297A11.815%2011.815%200%200012.05%200C5.495%200%20.16%205.335.157%2011.892c0%202.096.547%204.142%201.588%205.945L.057%2024l6.305-1.654a11.882%2011.882%200%20005.683%201.448h.005c6.554%200%2011.89-5.335%2011.893-11.893a11.821%2011.821%200%2000-3.48-8.413z'/%3e%3c/svg%3e" alt="" />
+      </button>
+
+      <!-- Mail Button -->
+      <button class="ui-button" id="mail-button" aria-label="Cyber Funk Studio eine E-Mail schreiben">
+        <img src="data:image/svg+xml,%3c?xml%20version='1.0'%20encoding='utf-8'?%3e%3c!--%20Uploaded%20to:%20SVG%20Repo,%20www.svgrepo.com,%20Generator:%20SVG%20Repo%20Mixer%20Tools%20--%3e%3csvg%20width='800px'%20height='800px'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M4%2018L9%2012M20%2018L15%2012M3%208L10.225%2012.8166C10.8665%2013.2443%2011.1872%2013.4582%2011.5339%2013.5412C11.8403%2013.6147%2012.1597%2013.6147%2012.4661%2013.5412C12.8128%2013.4582%2013.1335%2013.2443%2013.775%2012.8166L21%208M6.2%2019H17.8C18.9201%2019%2019.4802%2019%2019.908%2018.782C20.2843%2018.5903%2020.5903%2018.2843%2020.782%2017.908C21%2017.4802%2021%2016.9201%2021%2015.8V8.2C21%207.0799%2021%206.51984%2020.782%206.09202C20.5903%205.71569%2020.2843%205.40973%2019.908%205.21799C19.4802%205%2018.9201%205%2017.8%205H6.2C5.0799%205%204.51984%205%204.09202%205.21799C3.71569%205.40973%203.40973%205.71569%203.21799%206.09202C3%206.51984%203%207.07989%203%208.2V15.8C3%2016.9201%203%2017.4802%203.21799%2017.908C3.40973%2018.2843%203.71569%2018.5903%204.09202%2018.782C4.51984%2019%205.07989%2019%206.2%2019Z'%20stroke='%23FFFFFF'%20stroke-width='1.9'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e" alt="" />
+      </button>
+    </div>
+
+    <!-- Scan-Overlay: sichtbar sobald die Kamera läuft, bis die Karte erkannt ist -->
+    <div id="scan-overlay" class="hidden">
+      <div class="scan-frame">
+        <img src="/assets/ui-karte_480x-1Rf_L5er.jpg" alt="" />
+        <div class="scan-beam"></div>
+      </div>
+      <p class="scan-label">Point camera at card</p>
+    </div>
+
+    <!-- Die Bibliotheken stehen bewusst HIER und nicht im head: sie blockieren das
+         Parsen, und im head hiesse das, dass der Ladescreen erst nach ~480KB
+         JavaScript erscheint. An dieser Stelle ist er bereits geparst und gezeichnet.
+         "defer" wäre keine Alternative - A-Frame stürzt ab, wenn es geladen wird
+         während <a-scene> schon im DOM steht. Die Reihenfolge ist zwingend:
+         8frame zuerst, dann alles was AFRAME.registerComponent aufruft. -->
+
+    <!-- 8frame: A-Frame 1.5.0 mit den Patches für die 8th Wall Engine (auf Commit gepinnt) -->
+    <script src="https://cdn.jsdelivr.net/gh/8thwall/8frame@409dd7623e0f69b86d5a983735be7104900dfdb0/dist/aframe-v1.5.0.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.4.0/dist/aframe-extras.min.js"></script>
+    <!-- 8th Wall Engine (Open Source, kein App Key nötig). "slam" wird für Image Targets
+         gebraucht. Achtung: XR8 steht NICHT bereit, sobald dieses Script durch ist - die Engine
+         initialisiert sich asynchron (WASM + slam-Chunk) und meldet sich mit dem Event
+         "xrloaded". Alles, was XR8 anfasst, muss darauf warten (siehe imageTargets.js). -->
+    <script src="https://cdn.jsdelivr.net/npm/@8thwall/engine-binary@1/dist/xr.js" crossorigin="anonymous" data-preload-chunks="slam"></script>
+    <!-- Fallback-Seite für Browser ohne WebAR-Support (z.B. In-App-Browser von Instagram/LinkedIn).
+         Wird in imageTargets.js als Pipeline-Modul registriert, NICHT als "landing-page"-Attribut
+         an der Szene: die A-Frame-Komponente greift beim Szenenstart ungeprüft auf XR8 zu. Ist die
+         Engine dann noch nicht bereit (Modell aus dem Cache = Szene schneller als Engine), wirft
+         sie "XR8 is not defined", die Szene startet nie und der Loading Screen bleibt stehen. -->
+    <script src="https://cdn.jsdelivr.net/npm/@8thwall/landing-page@1/dist/landing-page.js" crossorigin="anonymous"></script>
+    <!-- Helper-Komponenten: xrextras-named-image-target, xrextras-runtime-error -->
+    <script src="https://cdn.jsdelivr.net/npm/@8thwall/xrextras@1/dist/xrextras.js" crossorigin="anonymous"></script>
+
+    <!-- Registriert die Image Targets bei der Engine -->
+
+
+    <!-- Scene -->
+    <a-scene xrweb="disableWorldTracking: true"
+             xrextras-runtime-error
+             color-space="sRGB"
+             renderer="colorManagement: true, physicallyCorrectLights"
+             light="defaultLightsEnabled: false"
+             vr-mode-ui="enabled: false"
+             device-orientation-permission-ui="enabled: false">
+      <a-assets>
+        <a-asset-item id="avatarModel" src="v8_engine.glb"></a-asset-item>
+      </a-assets>
+      <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+      <!-- Lighting -->
+      <a-entity light="type: ambient; color: #CCC; intensity: 2"></a-entity>
+      <a-light type="directional" intensity="1" position="0 0 10" rotation="-90 0 0" target="#directionaltarget">
+        <a-entity id="directionaltarget" position="0 1 0"></a-entity>
+      </a-light>
+
+      <!-- Model -->
+      <xrextras-named-image-target name="cfs-neujahrskarte">
+        <!-- Das Target ist zwar gedreht gespeichert (isRotated: true, weil die Karte Querformat ist
+             und Targets immer hochkant sind), die Engine rechnet das aber selbst zurück: der Inhalt
+             wird in der Leserichtung der Karte plaziert, genau wie vorher bei MindAR.
+             1 Unit = lange Kartenkante des Targets (~140mm der 148mm) - bei MindAR waren es die
+             vollen 148mm, daher der Faktor 148/140 gegenüber den alten Werten (scale 0.163). -->
+        <!-- z = 0.1673 legt die Hintergrundebene des Dioramas (die hinterste Fläche, 4 Vertices)
+             exakt auf die Kartenebene, damit sie beim Kippen keine Parallaxe hat und sich das
+             Diorama nach vorne aus der Karte aufbaut.
+             x/y bleiben beim Versatz aus dem Modell: die Hintergrundebene ist darin bewusst nach
+             rechts unten versetzt, geometrisch mittig ausgerichtet sitzt das sichtbare Diorama
+             zu weit oben links. Alle drei Werte hängen am Scale - wird der geändert, müssen sie
+             mitskaliert werden (Faktor = neuer Scale / 0.1485). 1mm = 0.0071. -->
+        <a-gltf-model rotation="0 0 0" position="-0.0250 -0.1049 0.1673" scale="0.1485 0.1485 0.1485" src="#avatarModel" animation-mixer></a-gltf-model>
+      </xrextras-named-image-target>
+    </a-scene>
+
+    <script>
+      // Website
+      document.getElementById('website-button').addEventListener('click', () => {
+        window.open('https://cyberfunkstudio.ch', '_blank')
+      })
+
+      // WhatsApp: wa.me erwartet die Nummer ohne "+", Leerzeichen und Nullen.
+      // Öffnet die App, wenn installiert, sonst WhatsApp Web.
+      document.getElementById('whatsapp-button').addEventListener('click', () => {
+        window.open('https://wa.me/41775320531', '_blank')
+      })
+
+      // Mail - öffnet das Mailprogramm des Geräts
+      document.getElementById('mail-button').addEventListener('click', () => {
+        window.location.href = 'mailto:anna@cyberfunk.studio'
+      })
+    </script>
+
+  </body>
+</html>
